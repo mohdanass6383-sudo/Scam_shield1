@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ScamShield — AI Cyber Fraud Protection India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #0f1628;
+    --card: #131c35;
+    --border: #1e2d50;
+    --accent: #ff3d5a;
+    --safe: #00d97e;
+    --warn: #ffb800;
+    --text: #e8eaf6;
+    --muted: #6b7db3;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  @keyframes pulse-red {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,61,90,0.5); }
+    50% { box-shadow: 0 0 0 14px rgba(255,61,90,0); }
+  }
+  @keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0.8; }
+    100% { transform: translateY(500%); opacity: 0; }
+  }
+  @keyframes slideIn {
+    from { transform: translateX(-16px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { transform: translateY(14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes ripple {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes waveform {
+    0%, 100% { height: 4px; }
+    50% { height: 22px; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ── Layout ── */
+  .header {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  .logo-text { line-height: 1; }
+  .logo-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .logo-title span { color: var(--accent); }
+  .logo-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+  .stats {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+  }
+  .stat-item { text-align: center; }
+  .stat-val {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* ── Content ── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 24px;
+  }
+  .tab-panel { display: none; animation: fadeUp 0.4s ease; }
+  .tab-panel.active { display: block; }
+
+  .panel-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .panel-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease;
+  }
+  .card-top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .caller-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .caller-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .caller-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .transcript-box {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .transcript-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .scan-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--warn), transparent);
+    animation: scan 1.2s linear infinite;
+  }
+
+  /* ── Buttons ── */
+  .btn-analyze {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(255,61,90,0.1);
+    color: var(--accent);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .btn-analyze:hover:not(:disabled) { background: rgba(255,61,90,0.2); }
+  .btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-secondary {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--muted); color: var(--text); }
+
+  /* ── Risk Meter ── */
+  .risk-meter { margin-top: 16px; }
+  .risk-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  .risk-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .risk-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(.4,0,.2,1);
+  }
+  .risk-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .risk-score-big {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* ── Tags ── */
+  .match-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,61,90,0.12);
+    border: 1px solid rgba(255,61,90,0.4);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    margin: 3px 4px;
+    animation: slideIn 0.3s ease;
+  }
+
+  /* ── Result box ── */
+  .result-box {
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .result-verdict {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  /* ── Live tab ── */
+  .live-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .live-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .listen-btn-wrap {
+    position: relative;
+    margin: 28px 0 20px;
+    width: 120px; height: 120px;
+  }
+  .ripple-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: ripple 1.4s ease-out infinite;
+    pointer-events: none;
+  }
+  .listen-btn {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 2px solid var(--safe);
+    background: radial-gradient(circle, rgba(0,217,126,0.2), rgba(0,217,126,0.05));
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+  .listen-btn.recording {
+    border-color: var(--accent);
+    background: radial-gradient(circle, rgba(255,61,90,0.2), rgba(255,61,90,0.05));
+    animation: pulse-red 2s infinite;
+  }
+  .listen-btn-icon { font-size: 32px; }
+  .listen-btn-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--safe);
+  }
+  .listen-btn.recording .listen-btn-label { color: var(--accent); }
+
+  .recording-status {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+  }
+  .recording-status.visible { display: flex; }
+  .rec-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1s infinite;
+  }
+
+  .waveform {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 28px;
+  }
+  .wave-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--safe);
+    height: 4px;
+  }
+  .wave-bar.active {
+    animation: waveform ease-in-out infinite;
+  }
+
+  /* ── Analyze tab ── */
+  .analyze-textarea {
+    width: 100%;
+    min-height: 160px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: var(--text);
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .analyze-textarea:focus { border-color: var(--accent); }
+  .analyze-textarea::placeholder { color: var(--muted); }
+
+  .btn-row { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+
+  .analyzing-bar {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--warn);
+  }
+  .analyzing-bar.visible { display: flex; }
+  .spin-ring {
+    width: 20px; height: 20px;
+    border: 2px solid var(--warn);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  /* ── Guide tab ── */
+  .guide-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .guide-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .guide-card-body {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-line;
+  }
+  .resource-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .resource-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .resource-val {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .resource-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* ── Spinner ── */
+  .loading-spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,61,90,0.3);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .stats { gap: 12px; }
+    .stat-val { font-size: 15px; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .btn-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <svg width="40" height="40" viewBox="0 0 48 48" fill="none" id="header-shield">
+      <path d="M24 4L6 12v12c0 10.5 7.7 20.3 18 22.6C34.3 44.3 42 34.5 42 24V12L24 4z"
+        fill="#6b7db3" fill-opacity="0.15" stroke="#6b7db3" stroke-width="2"/>
+      <circle cx="24" cy="24" r="6" stroke="#6b7db3" stroke-width="2"/>
+    </svg>
+    <div class="logo-text">
+      <div class="logo-title">SCAM<span>SHIELD</span></div>
+      <div class="logo-sub">AI-POWERED CYBER FRAUD PROTECTION · INDIA</div>
+    </div>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-val" id="stat-blocked" style="color:#ff3d5a">0</div>
+        <div class="stat-label">SCAMS BLOCKED</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" id="stat-analyzed" style="color:#ffb800">0</div>
+        <div class="stat-label">CALLS ANALYZED</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" id="stat-saved" style="color:#00d97e">0</div>
+        <div class="stat-label">₹ CRORE SAVED</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="live">🎙 LIVE MONITOR</button>
+    <button class="tab-btn" data-tab="analyze">📋 ANALYZE SCRIPT</button>
+    <button class="tab-btn" data-tab="simulate">📞 CALL SIMULATOR</button>
+    <button class="tab-btn" data-tab="guide">🛡 SAFETY GUIDE</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ── LIVE MONITOR ── -->
+  <div class="tab-panel active" id="tab-live">
+    <div class="live-center">
+      <div class="live-title">LIVE CALL MONITOR</div>
+      <div style="color:var(--muted);font-size:14px;max-width:480px">
+        Put your phone on speaker and let ScamShield AI listen for scam patterns in real-time
+      </div>
+      <div class="listen-btn-wrap" id="listen-wrap">
+        <button class="listen-btn" id="listen-btn" onclick="toggleLive()">
+          <span class="listen-btn-icon" id="listen-icon">🎙</span>
+          <span class="listen-btn-label" id="listen-label">LISTEN</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="recording-status" id="rec-status">
+      <div class="rec-dot"></div>
+      <span>RECORDING · ANALYZING SPEECH</span>
+      <div class="waveform" id="live-waveform"></div>
+    </div>
+
+    <div class="card" id="live-transcript-card" style="display:none">
+      <div class="transcript-label">LIVE TRANSCRIPT</div>
+      <div id="live-text" style="font-size:14px;line-height:1.7;min-height:40px"></div>
+      <span id="live-cursor" style="display:inline-block;width:2px;height:14px;background:var(--text);margin-left:2px;animation:blink 1s infinite;vertical-align:middle"></span>
+    </div>
+
+    <div id="live-result"></div>
+
+    <div id="live-hint" style="text-align:center;color:var(--muted);font-size:13px;margin-top:8px">
+      Press the mic button, put your phone on speaker, and hold it near your computer. ScamShield will analyze the call in real-time.
+    </div>
+  </div>
+
+  <!-- ── ANALYZE SCRIPT ── -->
+  <div class="tab-panel" id="tab-analyze">
+    <div class="panel-title">ANALYZE CALL SCRIPT</div>
+    <div class="panel-sub">Paste or type what the caller said — get instant AI threat analysis</div>
+
+    <textarea class="analyze-textarea" id="analyze-input"
+      placeholder="Paste the IVR message or what the caller said here...&#10;Example: 'Your Aadhaar number is linked to a money laundering case. Press 1 to speak to a CBI officer...'"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-analyze" id="analyze-btn" onclick="handleManualAnalyze()">🛡 ANALYZE FOR SCAM</button>
+      <button class="btn-secondary" onclick="loadSampleScam()">LOAD SAMPLE SCAM</button>
+      <button class="btn-secondary" onclick="loadSafeCall()">LOAD SAFE CALL</button>
+    </div>
+
+    <div class="analyzing-bar" id="analyzing-bar">
+      <div class="spin-ring"></div>
+      <span>Scanning for scam patterns · Checking with AI · Cross-referencing known tactics...</span>
+    </div>
+
+    <div id="analyze-result"></div>
+  </div>
+
+  <!-- ── CALL SIMULATOR ── -->
+  <div class="tab-panel" id="tab-simulate">
+    <div class="panel-title">CALL SIMULATOR</div>
+    <div class="panel-sub">Real-world examples of scam and genuine calls — analyze each to see how AI detects threats</div>
+    <div id="sim-calls"></div>
+  </div>
+
+  <!-- ── SAFETY GUIDE ── -->
+  <div class="tab-panel" id="tab-guide">
+    <div class="panel-title">DIGITAL ARREST SCAM — SAFETY GUIDE</div>
+    <div class="panel-sub">How to recognize and respond to the biggest cyber fraud in India</div>
+
+    <div class="guide-card" style="border-left-color:var(--accent)">
+      <div class="guide-card-title" style="color:var(--accent)">🚨 WHAT IS DIGITAL ARREST?</div>
+      <div class="guide-card-body">Scammers impersonate CBI, Customs, TRAI, Narcotics, or Police officers via IVR calls and live video calls. They claim a case is registered against you and put you under "digital arrest" — forcing you to stay on video call while you transfer all your money to "settle the case." No government agency does this. Ever.</div>
+    </div>
+
+    <div class="guide-card" style="border-left-color:var(--warn)">
+      <div class="guide-card-title" style="color:var(--warn)">📢 COMMON SCAM SCRIPTS TO RECOGNIZE</div>
+      <div class="guide-card-body">"A case has been registered on your name in High Court" · "Your SIM has 23 complaints of illegal activity" · "Drugs found in a courier in your name" · "Press 1 to speak to an officer" · "Transfer money to a safe account to clear your name" · "You are under digital arrest — do not call anyone"</div>
+    </div>
+
+    <div class="guide-card" style="border-left-color:var(--safe)">
+      <div class="guide-card-title" style="color:var(--safe)">✅ WHAT TO DO IMMEDIATELY</div>
+      <div class="guide-card-body">1. HANG UP immediately — no real officer calls via IVR
+2. NEVER press 1 or any number on suspicious IVR calls
+3. NEVER transfer money to anyone claiming to be police/CBI
+4. NEVER share OTP, bank details, or Aadhaar on calls
+5. SCREENSHOT the number and report to cybercrime.gov.in
+6. Call the REAL Cyber Crime Helpline: 1930</div>
+    </div>
+
+    <div class="guide-card" style="border-left-color:var(--muted)">
+      <div class="guide-card-title" style="color:var(--muted)">🏛 REMEMBER: GOVERNMENT NEVER DOES THIS</div>
+      <div class="guide-card-body">The real CBI, Police, TRAI, or Customs NEVER call on regular phone numbers to demand money. They NEVER conduct video call interrogations. They NEVER ask you to stay on call 24 hours. They send official WRITTEN notices to your registered address. If in doubt, visit your nearest police station in person.</div>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-val" style="color:var(--safe)">1930</div>
+        <div class="resource-label">Cyber Crime Helpline</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-val" style="color:var(--safe);font-size:14px">cybercrime.gov.in</div>
+        <div class="resource-label">Report Online</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-val" style="color:var(--warn);font-size:14px">trai.gov.in</div>
+        <div class="resource-label">TRAI Official</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-val" style="color:var(--warn);font-size:14px">mha.gov.in</div>
+        <div class="resource-label">MHA Cyber Cell</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  SCAMSHIELD · AI-POWERED PROTECTION AGAINST DIGITAL ARREST FRAUD · REPORT SCAMS TO 1930 OR cybercrime.gov.in
+</div>
+
+<script>
+// ─── Data ──────────────────────────────────────────────────────────────────────
+const SCAM_PHRASES = [
+  "case registered on your name","high court","didn't you resign",
+  "complaint registered on your sim","illegal activity","drugs found",
+  "courier officer","settle the case","transfer money","digital arrest",
+  "narcotics","cbi officer","customs department","press 1","dial 1",
+  "money laundering","arrest warrant","your aadhaar","your pan card",
+  "freeze your account","trai","telecom regulatory","sim will be blocked",
+  "your number deactivated"
+];
+
+const IVR_SCRIPTS = [
+  "Namaste. Aapke naam par High Court mein ek case register hua hai. Agar aapne abhi tak resign nahi kiya toh Press 1 to speak to an officer.",
+  "Your SIM card has been linked to 23 fraud complaints. Your number will be blocked within 2 hours. Press 1 to connect to TRAI officer.",
+  "This is a message from CBI. A money laundering case has been registered against your Aadhaar number. Press 1 immediately.",
+  "Customs Department notice: A package in your name contains illegal drugs. Press 1 to speak with the senior officer to avoid arrest.",
+  "Your bank account shows suspicious transactions. To prevent freezing, press 1 and speak to our fraud prevention officer now."
+];
+
+const SAFE_SCRIPTS = [
+  "Hello, this is a reminder from Apollo Hospital about your appointment tomorrow at 10 AM with Dr. Sharma.",
+  "Your Zomato order #4521 has been picked up and will arrive in 25 minutes.",
+  "This is HDFC Bank. Your credit card statement is ready. Login to NetBanking to view it.",
+  "Hi, I'm calling from Airtel customer support regarding your recent service request ticket #87654."
+];
+
+const SIM_CALLS = [
+  { id:1, number:"+91-IVR-8800-9921",     label:"IVR Auto Call",        transcript: IVR_SCRIPTS[0] },
+  { id:2, number:"+91-9845-XXXX-XX",      label:"Unknown Caller",       transcript: IVR_SCRIPTS[1] },
+  { id:3, number:"+91-Airtel-Care",       label:"Airtel Customer Care", transcript: SAFE_SCRIPTS[3] },
+  { id:4, number:"+91-IVR-0011-CUSTOMS",  label:"IVR - Customs Dept",   transcript: IVR_SCRIPTS[3] }
+];
+
+// ─── State ─────────────────────────────────────────────────────────────────────
+let stats = { blocked:0, analyzed:0, saved:0 };
+let recognition = null;
+let liveRecording = false;
+let liveFullText = "";
+let liveAlerted = false;
+
+// ─── Helpers ───────────────────────────────────────────────────────────────────
+function detectScamPhrases(text) {
+  const lower = text.toLowerCase();
+  return SCAM_PHRASES.filter(p => lower.includes(p.toLowerCase()));
+}
+
+function getRiskScore(matches) {
+  if (!matches.length) return 0;
+  const base = Math.min(matches.length * 22, 88);
+  const urgency = /press 1|dial 1|immediately|now|arrest|block/i.test(matches.join(" ")) ? 12 : 0;
+  return Math.min(base + urgency, 99);
+}
+
+function riskColor(score) {
+  return score > 70 ? "var(--accent)" : score > 40 ? "var(--warn)" : "var(--safe)";
+}
+function riskLabel(score) {
+  return score > 70 ? "HIGH RISK — SCAM" : score > 40 ? "SUSPICIOUS" : "SAFE";
+}
+function verdictText(score) {
+  return score > 70 ? "🚨 CONFIRMED SCAM — DO NOT COMPLY"
+       : score > 40 ? "⚠️ SUSPICIOUS — EXERCISE EXTREME CAUTION"
+       : "✅ NO SCAM INDICATORS FOUND";
+}
+
+function updateStats() {
+  document.getElementById("stat-blocked").textContent = stats.blocked;
+  document.getElementById("stat-analyzed").textContent = stats.analyzed;
+  document.getElementById("stat-saved").textContent = stats.saved;
+}
+
+// ─── AI Analysis ──────────────────────────────────────────────────────────────
+async function analyzeWithAI(text) {
+  const localMatches = detectScamPhrases(text);
+  const localScore   = getRiskScore(localMatches);
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: `You are ScamShield AI, an expert in detecting phone scams in India — specifically "digital arrest" fraud, IVR scams, fake CBI/customs/TRAI/police impersonation calls, and financial fraud calls.
+Analyze the call transcript and return ONLY valid JSON:
+{"score":number,"verdict":"SCAM"|"SUSPICIOUS"|"SAFE","tactics":[],"explanation":"2-3 sentences","action":"what to do now"}
+No markdown, no backticks, pure JSON only.`,
+        messages: [{ role:"user", content:`Analyze this call transcript for scam indicators:\n\n"${text}"` }]
+      })
+    });
+    const data = await res.json();
+    const raw  = (data.content||[]).map(c=>c.text||"").join("");
+    const clean = raw.replace(/```json|```/g,"").trim();
+    const parsed = JSON.parse(clean);
+    return {
+      score:    Math.max(parsed.score, localScore),
+      matches:  localMatches,
+      aiVerdict:`${parsed.verdict==="SCAM"?"🚨":parsed.verdict==="SUSPICIOUS"?"⚠️":"✅"} ${parsed.explanation} → ${parsed.action}`,
+      verdict:  parsed.verdict
+    };
+  } catch {
+    return {
+      score:    localScore,
+      matches:  localMatches,
+      aiVerdict: localScore > 70
+        ? "🚨 High threat detected. Do NOT press any numbers or transfer money. Hang up immediately and report to cybercrime.gov.in"
+        : localScore > 40
+        ? "⚠️ Suspicious patterns found. Do not share personal details or transfer money."
+        : "✅ No immediate scam indicators detected. Still never share OTPs or bank details.",
+      verdict: localScore > 70 ? "SCAM" : localScore > 40 ? "SUSPICIOUS" : "SAFE"
+    };
+  }
+}
+
+// ─── Render result HTML ───────────────────────────────────────────────────────
+function renderResult(result, compact=false) {
+  const c = riskColor(result.score);
+  const tagsHtml = result.matches.map(m=>`<span class="match-tag">⚠ ${m}</span>`).join("");
+  return `
+    <div style="border:2px solid ${c};border-radius:16px;padding:${compact?'16px 20px':'24px 28px'};background:var(--card);animation:fadeUp 0.5s ease">
+      <div class="result-verdict" style="color:${c}">${verdictText(result.score)}</div>
+      <div class="risk-meter">
+        <div class="risk-header">
+          <span style="color:var(--muted)">THREAT SCORE</span>
+          <span style="color:${c};font-weight:700">${riskLabel(result.score)}</span>
+        </div>
+        <div class="risk-track">
+          <div class="risk-bar" style="width:${result.score}%;background:linear-gradient(90deg,var(--safe),${c});box-shadow:0 0 8px ${c}"></div>
+        </div>
+        <div class="risk-footer">
+          <span>0</span>
+          <span class="risk-score-big" style="color:${c}">${result.score}</span>
+          <span>100</span>
+        </div>
+      </div>
+      ${result.matches.length ? `
+        <div style="margin-top:14px">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:6px">FLAGGED PHRASES</div>
+          ${tagsHtml}
+        </div>` : ""}
+      ${result.aiVerdict ? `
+        <div class="result-box" style="background:${result.score>70?'rgba(255,61,90,0.08)':result.score>40?'rgba(255,184,0,0.08)':'rgba(0,217,126,0.08)'};border:1px solid ${c}40;margin-top:14px">
+          <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);margin-bottom:6px">AI ANALYSIS</div>
+          ${result.aiVerdict}
+        </div>` : ""}
+    </div>`;
+}
+
+// ─── Tabs ─────────────────────────────────────────────────────────────────────
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-"+btn.dataset.tab).classList.add("active");
+  });
+});
+
+// ─── Analyze tab ──────────────────────────────────────────────────────────────
+async function handleManualAnalyze() {
+  const text = document.getElementById("analyze-input").value.trim();
+  if (!text) return;
+  const btn = document.getElementById("analyze-btn");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spinner"></span> ANALYZING...';
+  document.getElementById("analyzing-bar").classList.add("visible");
+  document.getElementById("analyze-result").innerHTML = "";
+
+  const result = await analyzeWithAI(text);
+  document.getElementById("analyzing-bar").classList.remove("visible");
+  document.getElementById("analyze-result").innerHTML = renderResult(result);
+  btn.disabled = false;
+  btn.textContent = "🛡 ANALYZE FOR SCAM";
+
+  stats.analyzed++;
+  if (result.score > 70) { stats.blocked++; stats.saved += Math.floor(Math.random()*50+10); }
+  updateStats();
+}
+
+function loadSampleScam() {
+  const s = IVR_SCRIPTS[Math.floor(Math.random()*IVR_SCRIPTS.length)];
+  document.getElementById("analyze-input").value = s;
+  document.getElementById("analyze-result").innerHTML = "";
+}
+function loadSafeCall() {
+  const s = SAFE_SCRIPTS[Math.floor(Math.random()*SAFE_SCRIPTS.length)];
+  document.getElementById("analyze-input").value = s;
+  document.getElementById("analyze-result").innerHTML = "";
+}
+
+// ─── Call Simulator ───────────────────────────────────────────────────────────
+function buildSimCalls() {
+  const container = document.getElementById("sim-calls");
+  container.innerHTML = SIM_CALLS.map(call => `
+    <div class="card" id="simcard-${call.id}">
+      <div class="card-header">
+        <div class="caller-avatar">${call.label[0]}</div>
+        <div>
+          <div class="caller-name">${call.label}</div>
+          <div class="caller-number">${call.number}</div>
+        </div>
+        <div id="sim-shield-${call.id}" style="margin-left:auto"></div>
+      </div>
+      <div class="transcript-box" id="sim-transcript-${call.id}">
+        <div class="transcript-label">CALL TRANSCRIPT</div>
+        ${call.transcript}
+      </div>
+      <div id="sim-result-${call.id}"></div>
+      <button class="btn-analyze" id="sim-btn-${call.id}" onclick="analyzeSimCall(${call.id})">🛡 ANALYZE THIS CALL</button>
+    </div>`).join("");
+}
+
+async function analyzeSimCall(id) {
+  const call = SIM_CALLS.find(c=>c.id===id);
+  const btn = document.getElementById(`sim-btn-${id}`);
+  const transcriptBox = document.getElementById(`sim-transcript-${id}`);
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spinner"></span> ANALYZING...';
+  transcriptBox.innerHTML += '<div class="scan-bar"></div>';
+
+  const result = await analyzeWithAI(call.transcript);
+  const c = riskColor(result.score);
+
+  // Top bar
+  const card = document.getElementById(`simcard-${id}`);
+  const existingBar = card.querySelector(".card-top-bar");
+  if (!existingBar) {
+    const bar = document.createElement("div");
+    bar.className = "card-top-bar";
+    bar.style.background = c;
+    bar.style.boxShadow = `0 0 12px ${c}`;
+    card.prepend(bar);
+  }
+
+  // Shield icon
+  document.getElementById(`sim-shield-${id}`).innerHTML = shieldSVG(32, result.score);
+
+  document.getElementById(`sim-result-${id}`).innerHTML = renderResult(result, true);
+  btn.remove();
+
+  stats.analyzed++;
+  if (result.score > 70) { stats.blocked++; stats.saved += Math.floor(Math.random()*50+10); }
+  updateStats();
+}
+
+function shieldSVG(size, score) {
+  const c = score > 70 ? "#ff3d5a" : score <= 40 ? "#00d97e" : "#6b7db3";
+  const inner = score > 70
+    ? `<path d="M24 16v10" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="31" r="1.5" fill="${c}"/>`
+    : score <= 40
+    ? `<path d="M17 24l5 5 9-9" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`
+    : `<circle cx="24" cy="24" r="6" stroke="${c}" stroke-width="2"/>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">
+    <path d="M24 4L6 12v12c0 10.5 7.7 20.3 18 22.6C34.3 44.3 42 34.5 42 24V12L24 4z" fill="${c}" fill-opacity="0.15" stroke="${c}" stroke-width="2"/>
+    ${inner}
+  </svg>`;
+}
+
+// ─── Live Monitor ─────────────────────────────────────────────────────────────
+function buildWaveform() {
+  const wf = document.getElementById("live-waveform");
+  wf.innerHTML = [...Array(12)].map((_, i) => {
+    const dur = (0.4 + (i%4)*0.15).toFixed(2);
+    const delay = (i*0.06).toFixed(2);
+    return `<div class="wave-bar active" style="animation-duration:${dur}s;animation-delay:${delay}s"></div>`;
+  }).join("");
+}
+
+function toggleLive() {
+  if (liveRecording) stopLive(); else startLive();
+}
+
+function startLive() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert("Live speech recognition is not supported in this browser. Please use Chrome."); return; }
+
+  recognition = new SR();
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.lang = "en-IN";
+  liveFullText = "";
+  liveAlerted = false;
+
+  recognition.onresult = async (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) liveFullText += t + " ";
+      else interim = t;
+    }
+    const combined = liveFullText + interim;
+    document.getElementById("live-text").textContent = combined;
+    document.getElementById("live-transcript-card").style.display = "block";
+    document.getElementById("live-hint").style.display = "none";
+
+    const quickMatches = detectScamPhrases(combined);
+    if (quickMatches.length >= 2 && !liveAlerted) {
+      liveAlerted = true;
+      const result = await analyzeWithAI(combined);
+      document.getElementById("live-result").innerHTML = renderResult(result);
+      if (result.score > 70) { stopLive(); }
+      stats.analyzed++;
+      if (result.score > 70) { stats.blocked++; stats.saved += Math.floor(Math.random()*50+10); }
+      updateStats();
+    }
+  };
+
+  recognition.onerror = () => { stopLive(); };
+  recognition.start();
+  liveRecording = true;
+
+  const btn = document.getElementById("listen-btn");
+  btn.classList.add("recording");
+  document.getElementById("listen-icon").textContent = "🛑";
+  document.getElementById("listen-label").textContent = "STOP";
+
+  // Ripple rings
+  const wrap = document.getElementById("listen-wrap");
+  [1,2,3].forEach(i => {
+    const ring = document.createElement("div");
+    ring.className = "ripple-ring";
+    ring.style.animationDuration = `${1+i*0.3}s`;
+    ring.style.animationDelay = `${i*0.2}s`;
+    ring.id = `ripple-${i}`;
+    wrap.appendChild(ring);
+  });
+
+  buildWaveform();
+  document.getElementById("rec-status").classList.add("visible");
+}
+
+async function stopLive() {
+  if (recognition) { recognition.stop(); recognition = null; }
+  liveRecording = false;
+
+  const btn = document.getElementById("listen-btn");
+  btn.classList.remove("recording");
+  document.getElementById("listen-icon").textContent = "🎙";
+  document.getElementById("listen-label").textContent = "LISTEN";
+
+  [1,2,3].forEach(i => {
+    const el = document.getElementById(`ripple-${i}`);
+    if (el) el.remove();
+  });
+
+  document.getElementById("rec-status").classList.remove("visible");
+  document.getElementById("live-cursor").style.display = "none";
+
+  if (liveFullText.trim() && !liveAlerted) {
+    const result = await analyzeWithAI(liveFullText);
+    document.getElementById("live-result").innerHTML = renderResult(result);
+    stats.analyzed++;
+    if (result.score > 70) { stats.blocked++; stats.saved += Math.floor(Math.random()*50+10); }
+    updateStats();
+  }
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+buildSimCalls();
+</script>
+</body>
+</html>
